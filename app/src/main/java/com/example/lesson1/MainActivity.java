@@ -67,6 +67,7 @@ public class MainActivity extends AppCompatActivity {
 
             }
         });
+
         whereButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -102,14 +103,12 @@ public class MainActivity extends AppCompatActivity {
 
                 double result = amount;
 
-                // Step 1: Convert to ILS
                 if (fromCurrency.equals("USD")) {
                     result = amount / dollarToShek;
                 } else if (fromCurrency.equals("EUR")) {
                     result = amount / euroToShek;
                 }
 
-                // Step 2: Convert from ILS to target
                 if (toCurrency.equals("USD")) {
                     result = result * dollarToShek;
                 } else if (toCurrency.equals("EUR")) {
@@ -118,7 +117,6 @@ public class MainActivity extends AppCompatActivity {
 
                 text.setText(amount + " " + fromCurrency + " = " + result + " " + toCurrency);
 
-                // Save to database
                 AppDatabase db = AppDatabase.getInstance(MainActivity.this);
                 Conversion conversion = new Conversion(amount, fromCurrency, toCurrency, result);
                 db.conversionDao().insert(conversion);
@@ -128,9 +126,7 @@ public class MainActivity extends AppCompatActivity {
 
                 Toast.makeText(
                         MainActivity.this,
-                        "Saved! Total: " + all.size() +
-                                "\nLast: " + last.amount + " " + last.fromCurrency +
-                                " → " + last.result + " " + last.toCurrency,
+                        "Saved! Total: " + all.size() +"\nLast: " + last.amount + " " + last.fromCurrency + " → " + last.result + " " + last.toCurrency,
                         Toast.LENGTH_LONG
                 ).show();
             }

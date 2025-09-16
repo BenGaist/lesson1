@@ -15,7 +15,7 @@ public abstract class AppDatabase extends RoomDatabase {
         if (instance == null) {
             instance = Room.databaseBuilder(context.getApplicationContext(),
                             AppDatabase.class, "conversion_db")
-                    .allowMainThreadQueries() // for simplicity, better to use background threads
+                    .allowMainThreadQueries()
                     .build();
         }
         return instance;
